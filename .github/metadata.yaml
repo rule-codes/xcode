@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+description: "Xcode workspace and scheme serialization with atomic file generation for Swift."
+topics:
+  - compositions
+  - xcode
+  - workspace
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: compositions
