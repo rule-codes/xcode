@@ -1,1 +1,3 @@
-@_exported public import Xcode_Scheme_Standard
+#if Scheme
+    @_exported public import Xcode
+#endif

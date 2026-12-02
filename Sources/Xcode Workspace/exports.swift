@@ -1,1 +1,3 @@
-@_exported public import Xcode_Workspace_Standard
+#if Workspace
+    @_exported public import Xcode
+#endif

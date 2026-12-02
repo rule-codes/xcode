@@ -12,22 +12,24 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
+        .library(name: "Xcode", targets: ["Xcode"]),
         .library(name: "Xcode Workspace", targets: ["Xcode Workspace"]),
         .library(name: "Xcode Scheme", targets: ["Xcode Scheme"]),
     ],
+    traits: [
+        .trait(name: "Workspace", description: "Xcode Workspace: workspace documents, read from and written to disk"),
+        .trait(name: "Scheme", description: "Xcode Scheme: shared schemes, written into a workspace"),
+    ],
     dependencies: [
-        .package(
-            url: "https://github.com/rule-codes/xcode-standard",
-            branch: "main"
-        ),
         .package(url: "https://github.com/rule-codes/xml", branch: "main"),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
     ],
     targets: [
+        .target(name: "Xcode"),
         .target(
             name: "Xcode Workspace",
             dependencies: [
-                .product(name: "Xcode Workspace Standard", package: "xcode-standard"),
+                .target(name: "Xcode"),
                 .product(name: "XML", package: "xml"),
                 .product(name: "File System", package: "file-system"),
             ]
@@ -35,7 +37,7 @@ let package = Package(
         .target(
             name: "Xcode Scheme",
             dependencies: [
-                .product(name: "Xcode Scheme Standard", package: "xcode-standard"),
+                .target(name: "Xcode"),
                 .product(name: "XML", package: "xml"),
                 .product(name: "File System", package: "file-system"),
             ]

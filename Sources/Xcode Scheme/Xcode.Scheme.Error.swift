@@ -1,9 +1,11 @@
-public import Xcode_Scheme_Standard
+#if Scheme
+    public import Xcode
 
-extension Xcode.Scheme {
-    public enum Error: Swift.Error, Sendable, Equatable {
-        case path
-        case create
-        case write
+    extension Xcode.Scheme {
+        public enum Error: Swift.Error, Sendable, Equatable {
+            case path
+            case create
+            case write
+        }
     }
-}
+#endif

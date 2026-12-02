@@ -1,6 +1,6 @@
 # xcode
 
-Use this package when a tool generates or reads Xcode workspaces, or writes shared schemes into one, without Foundation. Start from `Xcode.Workspace` with `Xcode.Workspace.write(to:)` and `Xcode.Workspace.read(from:)`, and from `Xcode.Scheme` with `Xcode.Scheme.write(_:to:)`. If you only need the workspace and scheme types, use swift-xcode-standard.
+Use this package when a tool generates or reads Xcode workspaces, or writes shared schemes into one, without Foundation. Start from `Xcode.Workspace` with `Xcode.Workspace.write(to:)` and `Xcode.Workspace.read(from:)`, and from `Xcode.Scheme` with `Xcode.Scheme.write(_:to:)`.
 
 ## Laws
 

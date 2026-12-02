@@ -1,144 +1,169 @@
-private import File_System
-private import XML
-public import Xcode_Scheme_Standard
+#if Scheme
+    private import File_System
+    private import XML
+    public import Xcode
 
-extension Xcode.Scheme {
+    extension Xcode {
 
-    public func write(_ name: Swift.String, to workspace: Swift.String) throws(Error) {
-        let directory: File.Path
-        let file: File.Path.Component
-        do throws(File.Path.Error) {
-            directory = try File.Path(workspace) / "xcshareddata" / "xcschemes"
-        } catch {
-            throw .path
-        }
-        do throws(File.Path.Component.Error) {
-            file = try File.Path.Component("\(name).xcscheme" as Swift.String)
-        } catch {
-            throw .path
-        }
-        do throws(File.System.Create.Directory.Error) {
-            try File.System.Create.Directory.create(at: directory, createIntermediates: true)
-        } catch {
-            throw .create
-        }
-        do throws(File.System.Write.Atomic.Error) {
-            try File(directory / file).write.atomic(xml)
-        } catch {
-            throw .write
+        public struct Scheme: Sendable, Equatable {
+            // swift-linter:disable:next raw concept
+            // REASON: A scheme file's version attribute such as 1.7, Xcode's own format number; looked at Version.Semantic and Version.Tools, neither of which it is.
+            public var version: Swift::String
+            public var build: [Build]
+            public var test: [Test]
+
+            public init(
+                // swift-linter:disable:next raw concept
+                // REASON: A scheme file's version attribute such as 1.7, Xcode's own format number; looked at Version.Semantic and Version.Tools, neither of which it is.
+                version: Swift::String = "1.7",
+                build: [Build],
+                test: [Test]
+            ) {
+                self.version = version
+                self.build = build
+                self.test = test
+            }
         }
     }
-}
 
-extension Xcode.Scheme {
+    extension Xcode.Scheme {
 
-    public var xml: Swift.String {
-        let root = XML.element(
-            "Scheme",
-            attributes: [
-                .init(name: "LastUpgradeVersion", value: "2650"),
-                .init(name: "version", value: version),
-            ],
-            children: [
-                buildAction,
-                testAction,
+        public func write(_ name: Swift.String, to workspace: Swift.String) throws(Error) {
+            let directory: File.Path
+            let file: File.Path.Component
+            do throws(File.Path.Error) {
+                directory = try File.Path(workspace) / "xcshareddata" / "xcschemes"
+            } catch {
+                throw .path
+            }
+            do throws(File.Path.Component.Error) {
+                file = try File.Path.Component("\(name).xcscheme" as Swift.String)
+            } catch {
+                throw .path
+            }
+            do throws(File.System.Create.Directory.Error) {
+                try File.System.Create.Directory.create(at: directory, createIntermediates: true)
+            } catch {
+                throw .create
+            }
+            do throws(File.System.Write.Atomic.Error) {
+                try File(directory / file).write.atomic(xml)
+            } catch {
+                throw .write
+            }
+        }
+    }
 
-                XML.element(
-                    "ProfileAction",
-                    attributes: [.init(name: "buildConfiguration", value: "Release")]
+    extension Xcode.Scheme {
+
+        public var xml: Swift.String {
+            let root = XML.element(
+                "Scheme",
+                attributes: [
+                    .init(name: "LastUpgradeVersion", value: "2650"),
+                    .init(name: "version", value: version),
+                ],
+                children: [
+                    buildAction,
+                    testAction,
+
+                    XML.element(
+                        "ProfileAction",
+                        attributes: [.init(name: "buildConfiguration", value: "Release")]
+                    ),
+                    XML.element(
+                        "AnalyzeAction",
+                        attributes: [.init(name: "buildConfiguration", value: "Debug")]
+                    ),
+                    XML.element(
+                        "ArchiveAction",
+                        attributes: [
+                            .init(name: "buildConfiguration", value: "Release"),
+                            .init(name: "revealArchiveInOrganizer", value: "YES"),
+                        ]
+                    ),
+                ]
+            )
+            return XML.Document(version: .v1_0, encoding: "UTF-8", root: root).serialize(pretty: true)
+        }
+
+        private var buildAction: XML {
+            XML.element(
+                "BuildAction",
+                attributes: [
+                    .init(name: "parallelizeBuildables", value: "YES"),
+                    .init(name: "buildImplicitDependencies", value: "YES"),
+                ],
+                children: [
+                    XML.element("BuildActionEntries", children: build.map { entry($0.reference) })
+                ]
+            )
+        }
+
+        private var testAction: XML {
+            XML.element(
+                "TestAction",
+                attributes: action(configuration: "Debug"),
+                children: [
+                    XML.element(
+                        "Testables",
+                        children: test.map { item in
+                            XML.element(
+                                "TestableReference",
+                                attributes: [
+                                    .init(name: "skipped", value: item.skipped ? "YES" : "NO"),
+                                    .init(
+                                        name: "parallelizable",
+                                        value: item.parallelizable ? "YES" : "NO"
+                                    ),
+                                ],
+                                children: [node(item.reference)]
+                            )
+                        }
+                    )
+                ]
+            )
+        }
+
+        private func entry(_ value: Reference) -> XML {
+            XML.element(
+                "BuildActionEntry",
+                attributes: [
+                    "buildForTesting", "buildForRunning", "buildForProfiling", "buildForArchiving",
+                    "buildForAnalyzing",
+                ].map {
+                    .init(name: $0, value: "YES")
+                },
+                children: [node(value)]
+            )
+        }
+
+        private func node(_ value: Reference) -> XML {
+            XML.element(
+                "BuildableReference",
+                attributes: [
+                    .init(name: "BuildableIdentifier", value: value.identifier),
+                    .init(name: "BlueprintIdentifier", value: value.blueprint),
+                    .init(name: "BuildableName", value: value.name),
+                    .init(name: "BlueprintName", value: value.name),
+                    .init(name: "ReferencedContainer", value: value.container),
+                ]
+            )
+        }
+
+        private func action(configuration: Swift.String) -> [XML.Attribute] {
+            [
+                .init(name: "buildConfiguration", value: configuration),
+                .init(
+                    name: "selectedDebuggerIdentifier",
+                    value: "Xcode.DebuggerFoundation.Debugger.LLDB"
                 ),
-                XML.element(
-                    "AnalyzeAction",
-                    attributes: [.init(name: "buildConfiguration", value: "Debug")]
+                .init(
+                    name: "selectedLauncherIdentifier",
+                    value: "Xcode.DebuggerFoundation.Launcher.LLDB"
                 ),
-                XML.element(
-                    "ArchiveAction",
-                    attributes: [
-                        .init(name: "buildConfiguration", value: "Release"),
-                        .init(name: "revealArchiveInOrganizer", value: "YES"),
-                    ]
-                ),
+                .init(name: "shouldUseLaunchSchemeArgsEnv", value: "YES"),
             ]
-        )
-        return XML.Document(version: .v1_0, encoding: "UTF-8", root: root).serialize(pretty: true)
+        }
     }
-
-    private var buildAction: XML {
-        XML.element(
-            "BuildAction",
-            attributes: [
-                .init(name: "parallelizeBuildables", value: "YES"),
-                .init(name: "buildImplicitDependencies", value: "YES"),
-            ],
-            children: [
-                XML.element("BuildActionEntries", children: build.map { entry($0.reference) })
-            ]
-        )
-    }
-
-    private var testAction: XML {
-        XML.element(
-            "TestAction",
-            attributes: action(configuration: "Debug"),
-            children: [
-                XML.element(
-                    "Testables",
-                    children: test.map { item in
-                        XML.element(
-                            "TestableReference",
-                            attributes: [
-                                .init(name: "skipped", value: item.skipped ? "YES" : "NO"),
-                                .init(
-                                    name: "parallelizable",
-                                    value: item.parallelizable ? "YES" : "NO"
-                                ),
-                            ],
-                            children: [node(item.reference)]
-                        )
-                    }
-                )
-            ]
-        )
-    }
-
-    private func entry(_ value: Reference) -> XML {
-        XML.element(
-            "BuildActionEntry",
-            attributes: [
-                "buildForTesting", "buildForRunning", "buildForProfiling", "buildForArchiving",
-                "buildForAnalyzing",
-            ].map {
-                .init(name: $0, value: "YES")
-            },
-            children: [node(value)]
-        )
-    }
-
-    private func node(_ value: Reference) -> XML {
-        XML.element(
-            "BuildableReference",
-            attributes: [
-                .init(name: "BuildableIdentifier", value: value.identifier),
-                .init(name: "BlueprintIdentifier", value: value.blueprint),
-                .init(name: "BuildableName", value: value.name),
-                .init(name: "BlueprintName", value: value.name),
-                .init(name: "ReferencedContainer", value: value.container),
-            ]
-        )
-    }
-
-    private func action(configuration: Swift.String) -> [XML.Attribute] {
-        [
-            .init(name: "buildConfiguration", value: configuration),
-            .init(
-                name: "selectedDebuggerIdentifier",
-                value: "Xcode.DebuggerFoundation.Debugger.LLDB"
-            ),
-            .init(
-                name: "selectedLauncherIdentifier",
-                value: "Xcode.DebuggerFoundation.Launcher.LLDB"
-            ),
-            .init(name: "shouldUseLaunchSchemeArgsEnv", value: "YES"),
-        ]
-    }
-}
+#endif
