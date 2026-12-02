@@ -1,0 +1,1257 @@
+extension WorkspaceFixture {
+    /// `contents.xcworkspacedata` of the institute's interim workspace, as recorded: 37,944 bytes.
+    static let instituteContents = #"""
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "group:../swift-molecules/swift-affine-algebra">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-affine-geometry">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-affine">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-algebra-modular">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-algebra">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-argument">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-array">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-ascii-parser">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-ascii">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-ascii-serializer">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-axis">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-bifunctor">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-binary-base">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-binary-coder">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-binary-cursor">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-binary-formatter">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-binary-leb128-parser">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-binary-leb128">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-binary-parser">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-binary">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-binary-serializer">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-bit-algebra">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-bit-finite">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-bit-formatter">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-bit-index">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-bit-pack">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-bit">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-bit-vector">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-bitset">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-bool-algebra">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-boundary-facet">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-boundary-orthant">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-boundary">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-buffer-linked">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-buffer">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-buffer-ring">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-buffer-slab">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-buffer-slots">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-builder">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-byte-collection">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-byte-formatter">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-byte-parser">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-byte">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-byte-serializer">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-cardinal-algebra">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-cardinal">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-carrier">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-clock">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-coder">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-collection">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-column">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-comparison-finite">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-comparison">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-compass-cyclic">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-compass-facet">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-compass">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-complex">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-coproduct">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-cpu">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-cursor">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-cyclic-index">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-cyclic-iterator">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-cyclic">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-decimal">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-dependency">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-deque">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-diagnostic">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-dictionary-ordered">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-dictionary">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-dimension">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-direction">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-effect">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-either">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-empty-iterator">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-empty">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-equation">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-error">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-executor">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-facet">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-finite-algebra">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-finite">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-fixed">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-format">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-formatter">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-geometry">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-glob">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-graph">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-growth">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-hash">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-hash-table">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-heap">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-index">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-infinite">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-initialization">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-input">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-interval-finite">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-interval">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-iterator">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-layout">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-lexer">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-linear">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-link">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-linter">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-list-linked">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-list">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-loader-vocabulary">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-logic">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-machine">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-manifest">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-matrix">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-aligned">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-allocation">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-cursor">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-foreign">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-heap">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-inline">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-iterator">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-lock">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-map">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-sequence">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-shared">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-memory-small">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-module">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-numeric-finite">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-numeric">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-observation">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-optic">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-order-finite">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-order">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-ordinal">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-orthant">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-ownership">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-ownership-shared">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-package">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-pair">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-parity-algebra">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-parity">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-parser-effect">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-parser-machine">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-parser">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-path">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-percent">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-polarity">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-position">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-predicate">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-product">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-property">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-queue">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-radix-formatter">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-radix">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-random">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-range">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-reference">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-render-async">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-render">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-sample">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-sector-cyclic">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-sector-orthant">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-sector">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-sequence">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-serializer">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-set-algebra">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-set-ordered">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-set">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-single-iterator">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-single">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-slab">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-slot-map">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-source">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-span">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-stack">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-standard-library-extensions">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-storage-generational">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-storage">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-storage-split">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-string">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-symmetry">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-system">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-tagged-collection">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-tagged">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-tensor">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-terminal-input">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-terminal">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-text">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-time">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-token">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-tree-keyed">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-tree-n">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-tree">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-vector">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-version">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-witness">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-arm-ltd/swift-arm-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ecma/swift-ecma-48">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iec/swift-iec-61966">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iec/swift-iec-80000-13">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ieee/swift-ieee-1003">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-bcp-47">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-1035">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-1123">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-1950">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-1951">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-2045">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-2046">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-2183">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-2369">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-2387">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-2822">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-3339">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-3492">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-3986">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-3987">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-4007">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-4122">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-4287">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-4291">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-4648">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-5234">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-5321">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-5322">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-5646">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-5890">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-5952">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-6068">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-6238">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-6265">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-6531">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-6570">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-6750">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-6797">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-7405">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-7519">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-7578">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-7617">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-768">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-791">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-8058">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-8259">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-8288">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-9111">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-9293">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-9557">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ietf/swift-rfc-9562">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-incits/swift-incits-4-1986">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-intel/swift-x86-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iso/swift-iso-14496-22">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iso/swift-iso-15924">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iso/swift-iso-21320">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iso/swift-iso-3166">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iso/swift-iso-32000">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iso/swift-iso-639">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iso/swift-iso-80000-1">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iso/swift-iso-8601">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iso/swift-iso-8824">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iso/swift-iso-9899">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-iso/swift-iso-9945">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-linux-foundation/swift-linux-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-color-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-css-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-darwin-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-domain-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-email-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-emailaddress-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-epub-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-git-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-github-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-html-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ipv4-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-ipv6-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-json-feed-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-locale-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-mailgun-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-media-type-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-pdf-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-rss-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-sockets-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-spm-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-svg-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-time-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-uri-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-xcode-standard">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-w3c/swift-w3c-css">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-w3c/swift-w3c-cssom">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-w3c/swift-w3c-epub">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-w3c/swift-w3c-png">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-w3c/swift-w3c-svg">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-w3c/swift-w3c-xml">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-whatwg/swift-whatwg-html">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-standards/swift-whatwg/swift-whatwg-url">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-arguments">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-ascii">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-async">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-clocks">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-clocks-dependencies">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-color">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-copy-on-write">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-cpu">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-css">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-css-html-layout-render">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-css-html-render">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-darwin">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-decimals">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-defunctionalize">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-diagnostics">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-domain-name-system-kernel">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-dual">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-effects">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-email-html">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-emailaddress">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-entitlement">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-environment">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-environment-dependencies">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-executors">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-file-system">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-molecules/swift-foundation-extensions">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-git">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-github">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-html">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-html-chart">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-html-fontawesome">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-html-prism">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-html-render">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-ip-address">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-json">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-json-web-token">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-lexer">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-linter-rules">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-linux">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-loader">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-logger-dependencies">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-logger-handlers">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-manifests">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-memory-mapping">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-observations">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-package-graph">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-package-manager">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-parsers">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-password">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-paths">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-pdf">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-pdf-html-render">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-pdf-render">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-plist">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-process">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-products">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-random">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-scheduler">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-sitemap">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-sockets-ip-address">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-source">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-sql-migrations">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-strings">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-svg">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-svg-render">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-synchronizers">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-systems">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-tensors">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-threads">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-time-based-one-time-password">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-time-to-live">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-time-to-live-dependencies">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-translating">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-translating-dependencies">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-uri">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-uuids">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-webpage">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-witnesses">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-xcode">
+   </FileRef>
+   <FileRef
+      location = "group:../swift-compositions/swift-xml">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-application">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-async">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-buffer-linear">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-cache">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-coproduct-derivation">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-declaration-derivation">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-io">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-navigation">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-pool">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-queue-linked">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-store">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-structured-queries">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-molecules/swift-witness-derivation">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-standards/swift-fips-180-4">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-standards/swift-http-standard">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-application">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-build-coordinator">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-certificate-verification">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-console">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-dependencies">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-domain-name-system">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-epub-render">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-io">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-kernel">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-linter">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-numerics">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-posix">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-signature">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-sockets">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-sql">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-sql-postgres-provider">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-stores">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-windows">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-yaml">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-tls">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-standards/swift-yaml-standard">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-standards/swift-whatwg/swift-whatwg">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-standards/swift-microsoft/swift-windows-32">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-standards/swift-iso/swift-iso-8825">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-standards/swift-ietf/swift-rfc-8446">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-standards/swift-ietf/swift-rfc-9110">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-standards/swift-ietf/swift-rfc-9112">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-standards/swift-postgresql-standard">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-standards/swift-ieee/swift-ieee-754">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-markdown-html-render">
+   </FileRef>
+   <FileRef
+      location = "container:../swift-compositions/swift-foundation-dependencies">
+   </FileRef>
+</Workspace>
+"""# + "\n"
+}

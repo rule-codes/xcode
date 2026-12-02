@@ -45,8 +45,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Xcode Workspace"),
                 .product(name: "File System", package: "file-system"),
-            ],
-            resources: [.copy("Fixtures")]
+            ]
         ),
         .testTarget(
             name: "Xcode Scheme Tests",

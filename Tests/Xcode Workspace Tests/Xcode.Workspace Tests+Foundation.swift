@@ -2,18 +2,21 @@ import Foundation
 
 enum WorkspaceFixture {
 
+    /// Writes the recorded workspace into a fresh temporary `.xcworkspace` directory.
     static func institute() -> (directory: Swift.String, byteCount: Int, fnv1a64: UInt64)? {
-        guard
-            let url = Bundle.module.url(
-                forResource: "contents",
-                withExtension: "xcworkspacedata",
-                subdirectory: "Fixtures/institute interim.xcworkspace"
-            ), let checkedOut = try? Data(contentsOf: url)
-        else { return nil }
-        let data = checkedOut.filter { $0 != 0x0D }
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("xcode-workspace-fixture-\(UUID().uuidString)")
+            .appendingPathComponent("institute interim.xcworkspace")
+        let data = Data(instituteContents.utf8)
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try data.write(to: directory.appendingPathComponent("contents.xcworkspacedata"))
+        } catch {
+            return nil
+        }
         let digest = data.reduce(UInt64(0xcbf2_9ce4_8422_2325)) { hash, byte in
             (hash ^ UInt64(byte)) &* 0x0000_0100_0000_01B3
         }
-        return (url.deletingLastPathComponent().path, data.count, digest)
+        return (directory.path, data.count, digest)
     }
 }
