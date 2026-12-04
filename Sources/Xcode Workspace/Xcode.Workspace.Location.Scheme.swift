@@ -18,7 +18,7 @@
             case .container: "container"
             case .absolute: "absolute"
             case .self: "self"
-            case .other(let token): token.rawValue
+            case .other(let token): Swift::String(token)
             }
         }
 

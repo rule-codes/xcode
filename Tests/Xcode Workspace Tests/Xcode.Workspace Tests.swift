@@ -89,7 +89,7 @@
 
     @Test
     func `supplied Institute workspace parses exactly`() throws {
-        let fixture = try #require(WorkspaceFixture.institute())
+        let fixture = try #require(Fixture.institute())
         #expect(fixture.byteCount == 37_944)
         #expect(fixture.fnv1a64 == 0x83b2_324d_0407_cc8a)
 

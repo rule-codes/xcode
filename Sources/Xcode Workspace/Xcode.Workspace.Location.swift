@@ -19,7 +19,7 @@
 
     extension Xcode.Workspace.Location {
         public var rawValue: Swift::String {
-            "\(scheme.rawValue):\(path)"
+            "\(Swift::String(scheme)):\(path)"
         }
 
         public init?(rawValue: Swift::String) {

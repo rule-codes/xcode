@@ -144,14 +144,14 @@
             case .file(let location):
                 XML.element(
                     "FileRef",
-                    attributes: [.init(name: "location", value: location.rawValue)]
+                    attributes: [.init(name: "location", value: Swift::String(location))]
                 )
 
             case .group(let group):
                 XML.element(
                     "Group",
                     attributes: [
-                        .init(name: "location", value: group.location.rawValue),
+                        .init(name: "location", value: Swift::String(group.location)),
                         .init(name: "name", value: group.name),
                     ],
                     children: group.references.map(Self.xml)

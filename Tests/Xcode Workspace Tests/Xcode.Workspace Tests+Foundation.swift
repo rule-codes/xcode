@@ -1,7 +1,7 @@
 #if Workspace
     import Foundation
 
-    enum WorkspaceFixture {
+    enum Fixture {
 
         /// Writes the recorded workspace into a fresh temporary `.xcworkspace` directory.
         static func institute() -> (directory: Swift.String, byteCount: Int, fnv1a64: UInt64)? {
