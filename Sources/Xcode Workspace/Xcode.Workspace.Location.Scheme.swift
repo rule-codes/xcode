@@ -28,6 +28,7 @@
             case "container": self = .container
             case "absolute": self = .absolute
             case "self": self = .self
+
             default:
                 guard let token = Token(rawValue: rawValue) else { return nil }
                 self = .other(token)

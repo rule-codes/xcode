@@ -146,6 +146,7 @@
                     "FileRef",
                     attributes: [.init(name: "location", value: location.rawValue)]
                 )
+
             case .group(let group):
                 XML.element(
                     "Group",
