@@ -42,7 +42,7 @@
                 throw .path
             }
             do throws(File.System.Create.Directory.Error) {
-                try File.System.Create.Directory.create(at: directory, createIntermediates: true)
+                try File.System.Create.Directory.create(at: directory, intermediates: true ? .created : .required)
             } catch {
                 throw .create
             }
@@ -84,7 +84,7 @@
                     ),
                 ]
             )
-            return XML.Document(version: .v1_0, encoding: "UTF-8", root: root).serialize(pretty: true)
+            return XML.Document(version: .v1_0, encoding: "UTF-8", root: root).serialize(.indented)
         }
 
         private var buildAction: XML {

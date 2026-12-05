@@ -91,7 +91,7 @@
 
     extension Xcode.Workspace {
         public static func read(from directory: File.Directory) throws(Error) -> Self {
-            let file = directory[file: "contents.xcworkspacedata"]
+            let file = directory[file: File.Path.Component(unchecked: "contents.xcworkspacedata")]
             guard file.stat.isFile else { throw .invalidBundle }
 
             let source: Swift.String
@@ -116,7 +116,7 @@
         public func write(to directory: File.Directory) throws(Error) {
             let bundle = directory.path
             do throws(File.System.Create.Directory.Error) {
-                try File.System.Create.Directory.create(at: bundle, createIntermediates: true)
+                try File.System.Create.Directory.create(at: bundle, intermediates: true ? .created : .required)
             } catch {
                 throw .create
             }
@@ -136,7 +136,7 @@
                 attributes: [.init(name: "version", value: version)],
                 children: references.map(Self.xml)
             )
-            return XML.Document(version: .v1_0, encoding: "UTF-8", root: root).serialize(pretty: true)
+            return XML.Document(version: .v1_0, encoding: "UTF-8", root: root).serialize(.indented)
         }
 
         private static func xml(_ reference: Reference) -> XML {
