@@ -3,7 +3,6 @@
 
     enum Fixture {
 
-        /// Writes the recorded workspace into a fresh temporary `.xcworkspace` directory.
         static func institute() -> (directory: Swift.String, byteCount: Int, fnv1a64: UInt64)? {
             let directory = FileManager.default.temporaryDirectory
                 .appendingPathComponent("xcode-workspace-fixture-\(UUID().uuidString)")

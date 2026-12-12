@@ -1,6 +1,5 @@
 #if Workspace
     extension Fixture {
-        /// `contents.xcworkspacedata` of the institute's interim workspace, as recorded: 37,944 bytes.
         static let instituteContents = #"""
             <?xml version="1.0" encoding="UTF-8"?>
             <Workspace
