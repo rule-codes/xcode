@@ -15,14 +15,40 @@ let package = Package(
         .library(name: "Xcode", targets: ["Xcode"]),
         .library(name: "Xcode Workspace", targets: ["Xcode Workspace"]),
         .library(name: "Xcode Scheme", targets: ["Xcode Scheme"]),
+        .library(name: "Xcode Archive", targets: ["Xcode Archive"]),
+        .library(name: "Xcode Release", targets: ["Xcode Release"]),
     ],
     traits: [
         .trait(name: "Workspace", description: "Xcode Workspace: workspace documents, read from and written to disk"),
         .trait(name: "Scheme", description: "Xcode Scheme: shared schemes, written into a workspace"),
+        .trait(name: "Archive", description: "Xcode Archive: an app archived and exported by xcodebuild, over a process and a file system it is handed"),
+        .trait(
+            name: "Release",
+            description: "Xcode Release: the archive contract of release's app release, answered by Xcode Archive",
+            enabledTraits: ["Archive"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/xml", branch: "main"),
-        .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/file-system",
+            branch: "main",
+            traits: [.trait(name: "Interface", condition: .when(traits: ["Archive"]))]
+        ),
+        .package(url: "https://github.com/rule-codes/interface", branch: "main"),
+        .package(url: "https://github.com/rule-codes/path", branch: "main"),
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/plist", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/process",
+            branch: "main",
+            traits: [.trait(name: "Interface", condition: .when(traits: ["Archive"]))]
+        ),
+        .package(
+            url: "https://github.com/rule-codes/release",
+            branch: "main",
+            traits: [.trait(name: "App", condition: .when(traits: ["Release"]))]
+        ),
     ],
     targets: [
         .target(name: "Xcode"),
@@ -42,6 +68,27 @@ let package = Package(
                 .product(name: "File System", package: "file-system"),
             ]
         ),
+        .target(
+            name: "Xcode Archive",
+            dependencies: [
+                .target(name: "Xcode"),
+                .product(name: "File System", package: "file-system"),
+                .product(name: "File System Interface", package: "file-system"),
+                .product(name: "Interface", package: "interface"),
+                .product(name: "Path", package: "path"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Plist", package: "plist"),
+                .product(name: "Process", package: "process"),
+                .product(name: "Process Interface", package: "process"),
+            ]
+        ),
+        .target(
+            name: "Xcode Release",
+            dependencies: [
+                .target(name: "Xcode Archive"),
+                .product(name: "Release App", package: "release", condition: .when(traits: ["Release"])),
+            ]
+        ),
         .testTarget(
             name: "Xcode Workspace Tests",
             dependencies: [
@@ -52,6 +99,25 @@ let package = Package(
         .testTarget(
             name: "Xcode Scheme Tests",
             dependencies: [.target(name: "Xcode Scheme")]
+        ),
+        .testTarget(
+            name: "Xcode Archive Tests",
+            dependencies: [
+                .target(name: "Xcode Archive"),
+                .product(name: "File System", package: "file-system"),
+                .product(name: "File System Interface", package: "file-system"),
+                .product(name: "Process", package: "process"),
+                .product(name: "Process Interface", package: "process"),
+                .product(name: "Plist", package: "plist"),
+            ]
+        ),
+        .testTarget(
+            name: "Xcode Release Tests",
+            dependencies: [
+                .target(name: "Xcode Archive"),
+                .target(name: "Xcode Release"),
+                .product(name: "Release App", package: "release", condition: .when(traits: ["Release"])),
+            ]
         ),
     ],
     swiftLanguageModes: [.v6]
