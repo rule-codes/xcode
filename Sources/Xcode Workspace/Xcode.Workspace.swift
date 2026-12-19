@@ -6,15 +6,11 @@
     extension Xcode {
 
         public struct Workspace: Sendable, Equatable {
-            // swift-linter:disable:next raw concept
-            // REASON: A workspace file's version attribute such as 1.0, Xcode's own format number; looked at Version.Semantic and Version.Tools, neither of which it is.
-            public var version: Swift::String
+            public var version: Version
             public var references: [Reference]
 
             public init(
-                // swift-linter:disable:next raw concept
-                // REASON: A workspace file's version attribute such as 1.0, Xcode's own format number; looked at Version.Semantic and Version.Tools, neither of which it is.
-                version: Swift::String = "1.0",
+                version: Version = .v1_0,
                 references: [Reference]
             ) {
                 self.version = version
@@ -37,7 +33,7 @@
                 throw .invalidRoot(root.element.name)
             }
             try attributes(root, exactly: ["version"])
-            guard let version = root.attributes["version"], !version.isEmpty else {
+            guard let raw = root.attributes["version"], let version = Version(rawValue: raw) else {
                 throw .invalidAttribute(element: "Workspace", name: "version")
             }
 
@@ -133,7 +129,7 @@
         public var xml: Swift.String {
             let root = XML.element(
                 "Workspace",
-                attributes: [.init(name: "version", value: version)],
+                attributes: [.init(name: "version", value: Swift::String(version))],
                 children: references.map(Self.xml)
             )
             return XML.Document(version: .v1_0, encoding: "UTF-8", root: root).serialize(.indented)

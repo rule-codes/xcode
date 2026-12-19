@@ -6,16 +6,12 @@
     extension Xcode {
 
         public struct Scheme: Sendable, Equatable {
-            // swift-linter:disable:next raw concept
-            // REASON: A scheme file's version attribute such as 1.7, Xcode's own format number; looked at Version.Semantic and Version.Tools, neither of which it is.
-            public var version: Swift::String
+            public var version: Version
             public var build: [Build]
             public var test: [Test]
 
             public init(
-                // swift-linter:disable:next raw concept
-                // REASON: A scheme file's version attribute such as 1.7, Xcode's own format number; looked at Version.Semantic and Version.Tools, neither of which it is.
-                version: Swift::String = "1.7",
+                version: Version = .v1_7,
                 build: [Build],
                 test: [Test]
             ) {
@@ -61,7 +57,7 @@
                 "Scheme",
                 attributes: [
                     .init(name: "LastUpgradeVersion", value: "2650"),
-                    .init(name: "version", value: version),
+                    .init(name: "version", value: Swift::String(version)),
                 ],
                 children: [
                     buildAction,

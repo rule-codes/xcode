@@ -35,7 +35,7 @@
     func `workspace defaults to format version one`() {
         let workspace = Xcode.Workspace(references: [])
 
-        #expect(workspace.version == "1.0")
+        #expect(workspace.version == .v1_0)
         #expect(workspace.references.isEmpty)
     }
 

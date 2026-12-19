@@ -6,7 +6,7 @@
     func `scheme defaults to format version one point seven with no actions`() {
         let scheme = Xcode.Scheme(build: [], test: [])
 
-        #expect(scheme.version == "1.7")
+        #expect(scheme.version == .v1_7)
         #expect(scheme.build.isEmpty)
         #expect(scheme.test.isEmpty)
     }

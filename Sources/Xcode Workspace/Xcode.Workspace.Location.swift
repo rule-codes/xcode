@@ -4,13 +4,9 @@
     extension Xcode.Workspace {
         public struct Location: Sendable, Equatable {
             public let scheme: Scheme
-            // swift-linter:disable:next raw concept
-            // REASON: The text after a location's scheme, empty in `self:` and `container:` and free-form under an unknown scheme, and it must round-trip exactly; looked at Path, which refuses empty text.
-            public let path: Swift::String
+            public let path: Path
 
-            // swift-linter:disable:next raw concept
-            // REASON: The text after a location's scheme, empty in `self:` and `container:` and free-form under an unknown scheme, and it must round-trip exactly; looked at Path, which refuses empty text.
-            public init(scheme: Scheme, path: Swift::String) {
+            public init(scheme: Scheme, path: Path) {
                 self.scheme = scheme
                 self.path = path
             }
@@ -19,7 +15,7 @@
 
     extension Xcode.Workspace.Location {
         public var rawValue: Swift::String {
-            "\(Swift::String(scheme)):\(path)"
+            "\(Swift::String(scheme)):\(Swift::String(path))"
         }
 
         public init?(rawValue: Swift::String) {
@@ -29,7 +25,7 @@
 
             self.init(
                 scheme: scheme,
-                path: Swift::String(rawValue[rawValue.index(after: separator)...])
+                path: Path(rawValue: Swift::String(rawValue[rawValue.index(after: separator)...]))
             )
         }
     }
