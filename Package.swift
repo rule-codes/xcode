@@ -56,16 +56,16 @@ let package = Package(
             name: "Xcode Workspace",
             dependencies: [
                 .target(name: "Xcode"),
-                .product(name: "XML", package: "xml"),
-                .product(name: "File System", package: "file-system"),
+                .product(name: "XML", package: "xml", condition: .when(traits: ["Workspace"])),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Workspace"])),
             ]
         ),
         .target(
             name: "Xcode Scheme",
             dependencies: [
                 .target(name: "Xcode"),
-                .product(name: "XML", package: "xml"),
-                .product(name: "File System", package: "file-system"),
+                .product(name: "XML", package: "xml", condition: .when(traits: ["Scheme"])),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Scheme"])),
             ]
         ),
         .target(
