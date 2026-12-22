@@ -39,7 +39,9 @@
 
     extension Xcode.Archive.Request {
         public var arguments: [Swift.String] {
-            var arguments = ["archive", "-workspace", workspace.string, "-scheme", scheme, "-configuration", configuration]
+            var arguments: [Swift.String] = []
+            arguments.reserveCapacity(17)
+            arguments += ["archive", "-workspace", workspace.string, "-scheme", scheme, "-configuration", configuration]
             if let destination { arguments += ["-destination", destination] }
             if let derived { arguments += ["-derivedDataPath", derived.string] }
             arguments += [

@@ -10,9 +10,11 @@
             }
 
             public init?(rawValue: Swift::String) {
-                let parts = rawValue.split(separator: ".", omittingEmptySubsequences: false)
-                guard parts.count == 2,
-                    parts.allSatisfy({ !$0.isEmpty && $0.allSatisfy { "0"..."9" ~= $0 } })
+                guard let dot = rawValue.firstIndex(of: ".") else { return nil }
+                let major = rawValue[..<dot]
+                let minor = rawValue[rawValue.index(after: dot)...]
+                guard !major.isEmpty, major.allSatisfy({ "0"..."9" ~= $0 }),
+                    !minor.isEmpty, minor.allSatisfy({ "0"..."9" ~= $0 })
                 else { return nil }
                 self.rawValue = rawValue
             }
