@@ -156,3 +156,5 @@
         }
     }
 #endif
+
+extension Xcode.Workspace: Swift.Hashable {}

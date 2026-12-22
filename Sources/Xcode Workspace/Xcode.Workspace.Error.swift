@@ -16,3 +16,5 @@
         }
     }
 #endif
+
+extension Xcode.Workspace.Error: Swift.Hashable {}

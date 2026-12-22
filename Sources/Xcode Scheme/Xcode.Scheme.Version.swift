@@ -26,3 +26,5 @@
         public static let v1_7 = Self(known: "1.7")
     }
 #endif
+
+extension Xcode.Scheme.Version: Swift.Hashable {}

@@ -19,3 +19,5 @@
         }
     }
 #endif
+
+extension Xcode.Scheme.Test: Swift.Hashable {}

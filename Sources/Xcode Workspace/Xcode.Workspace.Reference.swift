@@ -8,3 +8,5 @@
         }
     }
 #endif
+
+extension Xcode.Workspace.Reference: Swift.Hashable {}

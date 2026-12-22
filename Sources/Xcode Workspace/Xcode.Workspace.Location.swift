@@ -30,3 +30,5 @@
         }
     }
 #endif
+
+extension Xcode.Workspace.Location: Swift.Hashable {}

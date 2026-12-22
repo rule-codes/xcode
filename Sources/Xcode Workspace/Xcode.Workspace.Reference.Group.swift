@@ -19,3 +19,5 @@
         }
     }
 #endif
+
+extension Xcode.Workspace.Reference.Group: Swift.Hashable {}

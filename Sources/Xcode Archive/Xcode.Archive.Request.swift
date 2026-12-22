@@ -52,3 +52,5 @@
         }
     }
 #endif
+
+extension Xcode.Archive.Request: Swift.Hashable {}

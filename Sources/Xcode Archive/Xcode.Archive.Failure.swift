@@ -9,3 +9,5 @@
         }
     }
 #endif
+
+extension Xcode.Archive.Failure: Swift.Hashable {}

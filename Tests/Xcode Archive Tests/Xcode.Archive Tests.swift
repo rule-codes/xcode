@@ -74,6 +74,17 @@
         }
 
         @Test
+        func `a failed archive with no output throws the refusal alone`() {
+            let silent = Xcode.Archive.process(
+                Process.Running { _ in Process.Output(status: .exited(code: 65), stdout: nil, stderr: nil) },
+                writing: File.System.Writing(write: { _ in }, delete: { _ in }, copy: { _ in }, move: { _ in })
+            )
+            #expect(throws: Xcode.Archive.Failure("xcodebuild could not archive App")) {
+                try silent.build(.init(workspace: "/w/App.xcworkspace", scheme: "App", archive: "/o/App.xcarchive"))
+            }
+        }
+
+        @Test
         func `a failed archive throws what xcodebuild said`() {
             #expect(throws: Xcode.Archive.Failure("xcodebuild could not archive App:\n** ARCHIVE FAILED **")) {
                 try Self.archive(Seen(), status: .exited(code: 65)).build(.init(workspace: "/w/App.xcworkspace", scheme: "App", archive: "/o/App.xcarchive"))
