@@ -7,6 +7,6 @@
             case group(Group)
         }
     }
-#endif
 
-extension Xcode.Workspace.Reference: Swift.Hashable {}
+    extension Xcode.Workspace.Reference: Swift.Hashable {}
+#endif

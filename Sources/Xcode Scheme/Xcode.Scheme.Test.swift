@@ -18,6 +18,6 @@
             }
         }
     }
-#endif
 
-extension Xcode.Scheme.Test: Swift.Hashable {}
+    extension Xcode.Scheme.Test: Swift.Hashable {}
+#endif

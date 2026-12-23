@@ -14,6 +14,6 @@
             }
         }
     }
-#endif
 
-extension Xcode.Workspace.Location.Path: Swift.Hashable {}
+    extension Xcode.Workspace.Location.Path: Swift.Hashable {}
+#endif

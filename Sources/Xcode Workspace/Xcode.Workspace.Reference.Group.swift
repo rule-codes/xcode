@@ -18,6 +18,6 @@
             }
         }
     }
-#endif
 
-extension Xcode.Workspace.Reference.Group: Swift.Hashable {}
+    extension Xcode.Workspace.Reference.Group: Swift.Hashable {}
+#endif

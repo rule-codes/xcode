@@ -51,6 +51,6 @@
             return arguments
         }
     }
-#endif
 
-extension Xcode.Archive.Request: Swift.Hashable {}
+    extension Xcode.Archive.Request: Swift.Hashable {}
+#endif

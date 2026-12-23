@@ -10,6 +10,6 @@
             }
         }
     }
-#endif
 
-extension Xcode.Scheme.Build: Swift.Hashable {}
+    extension Xcode.Scheme.Build: Swift.Hashable {}
+#endif

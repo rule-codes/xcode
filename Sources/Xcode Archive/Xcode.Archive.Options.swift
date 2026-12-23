@@ -34,6 +34,6 @@
             try Plist(.dictionary(members)).serialize(format: .xml).map(Byte.init(bitPattern:))
         }
     }
-#endif
 
-extension Xcode.Archive.Options: Swift.Hashable {}
+    extension Xcode.Archive.Options: Swift.Hashable {}
+#endif

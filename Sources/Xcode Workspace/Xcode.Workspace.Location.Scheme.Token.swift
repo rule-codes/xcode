@@ -13,6 +13,6 @@
             }
         }
     }
-#endif
 
-extension Xcode.Workspace.Location.Scheme.Token: Swift.Hashable {}
+    extension Xcode.Workspace.Location.Scheme.Token: Swift.Hashable {}
+#endif

@@ -15,6 +15,6 @@
             case unhandledNode(Swift.String)
         }
     }
-#endif
 
-extension Xcode.Workspace.Error: Swift.Hashable {}
+    extension Xcode.Workspace.Error: Swift.Hashable {}
+#endif

@@ -8,6 +8,6 @@
             }
         }
     }
-#endif
 
-extension Xcode.Archive.Failure: Swift.Hashable {}
+    extension Xcode.Archive.Failure: Swift.Hashable {}
+#endif

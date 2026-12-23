@@ -22,6 +22,6 @@
             }
         }
     }
-#endif
 
-extension Xcode.Scheme.Reference: Swift.Hashable {}
+    extension Xcode.Scheme.Reference: Swift.Hashable {}
+#endif
