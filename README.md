@@ -10,10 +10,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/xcode", branch: "main")`
 - `.product(name: "Xcode", package: "xcode")`
-- `.product(name: "Xcode Workspace", package: "xcode")`
-- `.product(name: "Xcode Scheme", package: "xcode")`
-- `.product(name: "Xcode Archive", package: "xcode")`
-- `.product(name: "Xcode Release", package: "xcode")`
+- `.product(name: "Xcode Workspace", package: "xcode")`, which needs `traits: ["Workspace"]` on the `.package` line
+- `.product(name: "Xcode Scheme", package: "xcode")`, which needs `traits: ["Scheme"]` on the `.package` line
+- `.product(name: "Xcode Archive", package: "xcode")`, which needs `traits: ["Archive"]` on the `.package` line
+- `.product(name: "Xcode Release", package: "xcode")`, which needs `traits: ["Release"]` on the `.package` line
 
 ## Products
 
