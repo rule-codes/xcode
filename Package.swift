@@ -49,6 +49,7 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "App", condition: .when(traits: ["Release"]))]
         ),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: [.trait(name: "Macro", condition: .when(traits: ["Archive"]))]),
     ],
     targets: [
         .target(name: "Xcode"),
@@ -80,6 +81,7 @@ let package = Package(
                 .product(name: "Plist", package: "plist"),
                 .product(name: "Process", package: "process"),
                 .product(name: "Process Interface", package: "process"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(

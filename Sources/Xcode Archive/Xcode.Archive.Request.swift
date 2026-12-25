@@ -1,39 +1,27 @@
 #if Archive
     public import Path
+    internal import Product_Macro
 
     extension Xcode.Archive {
+        @Memberwise
         public struct Request: Sendable, Equatable {
             public let workspace: Path::Path
 
             public let scheme: Swift.String
 
+            @Default("Release")
             public let configuration: Swift.String
 
+            @Default(nil)
             public let destination: Swift.String?
 
+            @Default(nil)
             public let team: Swift.String?
 
             public let archive: Path::Path
 
+            @Default(nil)
             public let derived: Path::Path?
-
-            public init(
-                workspace: Path::Path,
-                scheme: Swift.String,
-                configuration: Swift.String = "Release",
-                destination: Swift.String? = nil,
-                team: Swift.String? = nil,
-                archive: Path::Path,
-                derived: Path::Path? = nil
-            ) {
-                self.workspace = workspace
-                self.scheme = scheme
-                self.configuration = configuration
-                self.destination = destination
-                self.team = team
-                self.archive = archive
-                self.derived = derived
-            }
         }
     }
 
