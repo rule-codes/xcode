@@ -95,7 +95,7 @@ let package = Package(
             name: "Xcode Workspace Tests",
             dependencies: [
                 .target(name: "Xcode Workspace"),
-                .product(name: "File System", package: "file-system"),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Workspace"])),
             ]
         ),
         .testTarget(
