@@ -9,8 +9,7 @@
     import Xcode_Archive
 
     extension Allocations {
-        // SAFETY: made once and never mutated; the suite runs serialized.
-        nonisolated(unsafe) static let options = Xcode.Archive.Options(method: .developerID)
+        static let options = Xcode.Archive.Options(method: .developerID)
 
         @Test
         func `Options.plist() allocates the property list, its XML tree and its bytes`() {

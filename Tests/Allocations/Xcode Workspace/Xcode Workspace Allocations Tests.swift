@@ -5,15 +5,12 @@
     import Xcode_Workspace
 
     extension Allocations {
-        // SAFETY: made once and never mutated; the suite runs serialized.
-        nonisolated(unsafe) static let workspace: Xcode.Workspace = Xcode.Workspace(references: [
+        static let workspace: Xcode.Workspace = Xcode.Workspace(references: [
             .file(.init(scheme: .group, path: "First")),
             .group(.init(name: "Nested", location: .init(scheme: .container, path: ""), references: [])),
         ])
-        // SAFETY: made once and never mutated; the suite runs serialized.
-        nonisolated(unsafe) static let source: Swift.String = Self.workspace.xml
-        // SAFETY: made once and written once before it is read; the suite runs serialized.
-        nonisolated(unsafe) static let directory: File.Directory = {
+        static let source: Swift.String = Self.workspace.xml
+        static let directory: File.Directory = {
             do {
                 let directory = try File.Directory(validating: "/tmp/xcode-allocations.xcworkspace")
                 try Self.workspace.write(to: directory)

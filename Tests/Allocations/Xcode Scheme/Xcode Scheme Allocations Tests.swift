@@ -4,8 +4,7 @@
     import Xcode_Scheme
 
     extension Allocations {
-        // SAFETY: made once and never mutated; the suite runs serialized.
-        nonisolated(unsafe) static let scheme: Xcode.Scheme = {
+        static let scheme: Xcode.Scheme = {
             let reference = Xcode.Scheme.Reference(
                 blueprint: "Workspace-Package",
                 name: "Workspace-Package",
