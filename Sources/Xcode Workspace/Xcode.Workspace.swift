@@ -86,8 +86,10 @@
     }
 
     extension Xcode.Workspace {
+        private static let contents: File.Path = "contents.xcworkspacedata"
+
         public static func read(from directory: File.Directory) throws(Error) -> Self {
-            let file = File(directory.path / "contents.xcworkspacedata")
+            let file = File(directory.path / Self.contents)
             guard file.stat.isFile else { throw .invalidBundle }
 
             let source: Swift.String
@@ -117,7 +119,7 @@
                 throw .create
             }
             do throws(File.System.Write.Atomic.Error) {
-                try File(bundle / "contents.xcworkspacedata").write.atomic(xml)
+                try File(bundle / Self.contents).write.atomic(xml)
             } catch {
                 throw .write
             }

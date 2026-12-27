@@ -41,21 +41,59 @@
             }
         }
 
-        private static func isRefused(_ record: String, in base: File.Path) -> Bool {
-            do throws(any Swift.Error) {
-                _ = try named(record, in: base)
-                return false
+        private static func refusal(_ record: String?, in base: File.Path) throws -> Xcode.Derived.Error? {
+            if let record { try write(record, into: File.Directory(base)) }
+            do throws(Xcode.Derived.Error) {
+                _ = try Xcode.Derived(folder: File.Directory(base)).workspace()
+                return nil
             } catch {
-                return error is Xcode.Derived.Error
+                return error
+            }
+        }
+
+        @Test(arguments: [
+            "<plist version=\"1.0\"><dict></dict></plist>",
+            "<plist version=\"1.0\"><dict><key>WorkspacePath</key><true/></dict></plist>",
+            "<plist version=\"1.0\"><dict><key>WorkspacePath</key><string></string></dict></plist>",
+        ])
+        func `a record that names no workspace is an error`(_ record: String) throws {
+            try File.Directory.temporary { dir in
+                guard case .unnamed = try Self.refusal(record, in: dir.path) else {
+                    Issue.record("the record names a workspace")
+                    return
+                }
             }
         }
 
         @Test
-        func `a record that names no workspace is an error`() throws {
+        func `a folder without a record is unreadable`() throws {
             try File.Directory.temporary { dir in
-                let refused = Self.isRefused("<plist version=\"1.0\"><dict></dict></plist>", in: dir.path)
-                #expect(refused)
+                guard case .unreadable(let error) = try Self.refusal(nil, in: dir.path) else {
+                    Issue.record("the folder has a record")
+                    return
+                }
+                #expect(error.isNotFound)
             }
+        }
+
+        @Test
+        func `a record that is no property list is malformed`() throws {
+            try File.Directory.temporary { dir in
+                guard case .malformed = try Self.refusal("no property list", in: dir.path) else {
+                    Issue.record("the record is a property list")
+                    return
+                }
+            }
+        }
+
+        @Test
+        func `the outermost folder of a project wins, with or without a closing slash`() throws {
+            let inner = Xcode.Derived(containing: try File.Path(validating: "/DerivedData/A-1/DerivedData/B-2/x"))
+            #expect(inner?.folder.path.string == "/DerivedData/A-1")
+            let closed = Xcode.Derived(containing: try File.Path(validating: "/DerivedData/A-1/"))
+            #expect(closed?.folder.path.string == "/DerivedData/A-1")
+            let relative = Xcode.Derived(containing: try File.Path(validating: "DerivedData/A-1"))
+            #expect(relative?.folder.path.string == "DerivedData/A-1")
         }
 
         private static func write(_ record: String, into folder: File.Directory) throws {
