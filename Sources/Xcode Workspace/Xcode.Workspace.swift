@@ -87,7 +87,7 @@
 
     extension Xcode.Workspace {
         public static func read(from directory: File.Directory) throws(Error) -> Self {
-            let file = directory[file: File.Path.Component(unchecked: "contents.xcworkspacedata")]
+            let file = File(directory.path / "contents.xcworkspacedata")
             guard file.stat.isFile else { throw .invalidBundle }
 
             let source: Swift.String
@@ -112,7 +112,7 @@
         public func write(to directory: File.Directory) throws(Error) {
             let bundle = directory.path
             do throws(File.System.Create.Directory.Error) {
-                try File.System.Create.Directory.create(at: bundle, intermediates: true ? .created : .required)
+                try File.System.Create.Directory.create(at: bundle, intermediates: .created)
             } catch {
                 throw .create
             }

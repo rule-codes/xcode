@@ -13,8 +13,8 @@
                 guard let dot = rawValue.firstIndex(of: ".") else { return nil }
                 let major = rawValue[..<dot]
                 let minor = rawValue[rawValue.index(after: dot)...]
-                guard !major.isEmpty, major.allSatisfy({ "0"..."9" ~= $0 }),
-                    !minor.isEmpty, minor.allSatisfy({ "0"..."9" ~= $0 })
+                guard !major.isEmpty, major.utf8.allSatisfy({ 0x30...0x39 ~= $0 }),
+                    !minor.isEmpty, minor.utf8.allSatisfy({ 0x30...0x39 ~= $0 })
                 else { return nil }
                 self.rawValue = rawValue
             }

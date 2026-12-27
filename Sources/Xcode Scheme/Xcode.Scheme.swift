@@ -38,7 +38,7 @@
                 throw .path
             }
             do throws(File.System.Create.Directory.Error) {
-                try File.System.Create.Directory.create(at: directory, intermediates: true ? .created : .required)
+                try File.System.Create.Directory.create(at: directory, intermediates: .created)
             } catch {
                 throw .create
             }

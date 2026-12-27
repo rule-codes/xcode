@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Xcode Archive/Xcode.Archive.swift Xcode.Archive.process unrun",
+    "digest": "08f1900cfeaae579",
+    "claim": "unreachable",
+    "reason": "`plist()` throws only for a value a property list cannot hold: null, or an integer or a date out of range. `members` in Xcode.Archive.Options.swift, the only source of its values, gives strings and booleans alone. The compiler asks for the catch, because the property list writer is declared to throw.",
+    "writer": 10109
+  }
+]
