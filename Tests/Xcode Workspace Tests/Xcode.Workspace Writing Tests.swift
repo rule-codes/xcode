@@ -71,5 +71,23 @@
                 try Xcode.Workspace.read(from: directory)
             }
         }
+
+        #if os(Linux)
+            @Test
+            func `contents that no one may read are refused`() throws {
+                let folder = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).xcworkspace")
+                defer { try? FileManager.default.removeItem(at: folder) }
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                try FileManager.default.createSymbolicLink(
+                    atPath: folder.appendingPathComponent("contents.xcworkspacedata").path,
+                    withDestinationPath: "/proc/sys/vm/drop_caches"
+                )
+                let directory = try File.Directory(validating: folder.path)
+
+                #expect(throws: Xcode.Workspace.Error.read) {
+                    try Xcode.Workspace.read(from: directory)
+                }
+            }
+        #endif
     }
 #endif
