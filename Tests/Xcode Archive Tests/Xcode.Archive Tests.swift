@@ -62,6 +62,26 @@
         }
 
         @Test
+        func `an archive and an export sign in with the App Store Connect key they are handed`() throws {
+            let lines = Mutex<[[Swift.String]]>([])
+            let archive = Xcode.Archive.process(
+                Process.Running { input in
+                    lines.withLock { $0.append(input.configuration.arguments) }
+                    return Process.Output(status: .exited(code: 0), stdout: [], stderr: [])
+                },
+                writing: Self.unwritten,
+                authentication: .init(key: "/k/AuthKey_ID.p8", id: "ID", issuer: "ISSUER")
+            )
+            try archive.build(Self.request)
+            try archive.export("/o/App.xcarchive", to: "/o/export", as: .init(method: .appStoreConnect))
+            let signed = [
+                "-allowProvisioningUpdates", "-authenticationKeyPath", "/k/AuthKey_ID.p8", "-authenticationKeyID", "ID",
+                "-authenticationKeyIssuerID", "ISSUER",
+            ]
+            #expect(lines.withLock { $0.map { Swift.Array($0.suffix(signed.count)) } } == [signed, signed])
+        }
+
+        @Test
         func `an export writes its options beside the export and names them`() throws {
             let seen = Seen()
             try Self.archive(seen).export("/o/App.xcarchive", to: "/o/export", as: .init(method: .developerID))

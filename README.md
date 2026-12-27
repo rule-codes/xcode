@@ -15,6 +15,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Xcode Derived", package: "xcode")`, which needs `traits: ["Derived"]` on the `.package` line
 - `.product(name: "Xcode Archive", package: "xcode")`, which needs `traits: ["Archive"]` on the `.package` line
 - `.product(name: "Xcode Release", package: "xcode")`, which needs `traits: ["Release"]` on the `.package` line
+- `.product(name: "Xcode Project", package: "xcode")`, which needs `traits: ["Project"]` on the `.package` line
 
 Module `Async` here has the same name as the one of vapor/core; to use both, write:
 
@@ -52,6 +53,7 @@ Module `XML` here has the same name as the one of apple/swift-mmio, and no alias
 - `Xcode Derived` (library)
 - `Xcode Archive` (library)
 - `Xcode Release` (library)
+- `Xcode Project` (library)
 
 ## Traits
 
@@ -59,6 +61,7 @@ Module `XML` here has the same name as the one of apple/swift-mmio, and no alias
 - `Scheme`
 - `Derived`
 - `Archive`
+- `Project`
 - `Release`
 
 ## Platforms
@@ -78,11 +81,18 @@ Module `XML` here has the same name as the one of apple/swift-mmio, and no alias
 ### Xcode_Archive
 
 - `Xcode.Archive` (struct)
+- `Xcode.Archive.Authentication` (struct)
 - `Xcode.Archive.Failure` (struct)
 - `Xcode.Archive.Interface` (protocol)
 - `Xcode.Archive.Method` (enum)
 - `Xcode.Archive.Options` (struct)
 - `Xcode.Archive.Request` (struct)
+
+### Xcode_Project
+
+- `Xcode.Project` (struct)
+- `Xcode.Project.Error` (enum)
+- `Xcode.Project.Target` (struct)
 
 ### Xcode_Scheme
 

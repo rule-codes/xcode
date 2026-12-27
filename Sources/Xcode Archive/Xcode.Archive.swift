@@ -20,10 +20,15 @@
     }
 
     extension Xcode.Archive {
-        public static func process(_ running: Process.Running, writing: File.System.Writing) -> Self {
-            Self(
+        public static func process(
+            _ running: Process.Running,
+            writing: File.System.Writing,
+            authentication: Xcode.Archive.Authentication? = nil
+        ) -> Self {
+            let signed = authentication?.arguments ?? []
+            return Self(
                 build: { input throws(Xcode.Archive.Failure) in
-                    try Xcode.Archive.run(running, input.request.arguments, "xcodebuild could not archive \(input.request.scheme)")
+                    try Xcode.Archive.run(running, input.request.arguments + signed, "xcodebuild could not archive \(input.request.scheme)")
                 },
                 export: { input throws(Xcode.Archive.Failure) in
                     let file = input.folder / ("ExportOptions.plist" as Path::Path)
@@ -43,7 +48,7 @@
                         [
                             "-exportArchive", "-archivePath", input.archive.string, "-exportOptionsPlist", file.string,
                             "-exportPath", input.folder.string, "-allowProvisioningUpdates", "-quiet",
-                        ],
+                        ] + signed,
                         "xcodebuild could not export \(input.archive.string)"
                     )
                 }
