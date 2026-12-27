@@ -15,12 +15,14 @@ let package = Package(
         .library(name: "Xcode", targets: ["Xcode"]),
         .library(name: "Xcode Workspace", targets: ["Xcode Workspace"]),
         .library(name: "Xcode Scheme", targets: ["Xcode Scheme"]),
+        .library(name: "Xcode Derived", targets: ["Xcode Derived"]),
         .library(name: "Xcode Archive", targets: ["Xcode Archive"]),
         .library(name: "Xcode Release", targets: ["Xcode Release"]),
     ],
     traits: [
         .trait(name: "Workspace", description: "Xcode Workspace: workspace documents, read from and written to disk"),
         .trait(name: "Scheme", description: "Xcode Scheme: shared schemes, written into a workspace"),
+        .trait(name: "Derived", description: "Xcode Derived: the DerivedData folder a path belongs to, and the workspace it names"),
         .trait(name: "Archive", description: "Xcode Archive: an app archived and exported by xcodebuild, over a process and a file system it is handed"),
         .trait(
             name: "Release",
@@ -70,6 +72,14 @@ let package = Package(
             ]
         ),
         .target(
+            name: "Xcode Derived",
+            dependencies: [
+                .target(name: "Xcode"),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Derived"])),
+                .product(name: "Plist", package: "plist", condition: .when(traits: ["Derived"])),
+            ]
+        ),
+        .target(
             name: "Xcode Archive",
             dependencies: [
                 .target(name: "Xcode"),
@@ -101,6 +111,14 @@ let package = Package(
         .testTarget(
             name: "Xcode Scheme Tests",
             dependencies: [.target(name: "Xcode Scheme")]
+        ),
+        .testTarget(
+            name: "Xcode Derived Tests",
+            dependencies: [
+                .target(name: "Xcode Derived"),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Derived"])),
+                .product(name: "File System Test Support", package: "file-system", condition: .when(traits: ["Derived"])),
+            ]
         ),
         .testTarget(
             name: "Xcode Archive Tests",

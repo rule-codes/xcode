@@ -12,6 +12,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Xcode", package: "xcode")`
 - `.product(name: "Xcode Workspace", package: "xcode")`, which needs `traits: ["Workspace"]` on the `.package` line
 - `.product(name: "Xcode Scheme", package: "xcode")`, which needs `traits: ["Scheme"]` on the `.package` line
+- `.product(name: "Xcode Derived", package: "xcode")`, which needs `traits: ["Derived"]` on the `.package` line
 - `.product(name: "Xcode Archive", package: "xcode")`, which needs `traits: ["Archive"]` on the `.package` line
 - `.product(name: "Xcode Release", package: "xcode")`, which needs `traits: ["Release"]` on the `.package` line
 
@@ -48,6 +49,7 @@ Module `XML` here has the same name as the one of apple/swift-mmio, and no alias
 - `Xcode` (library)
 - `Xcode Workspace` (library)
 - `Xcode Scheme` (library)
+- `Xcode Derived` (library)
 - `Xcode Archive` (library)
 - `Xcode Release` (library)
 
@@ -55,6 +57,7 @@ Module `XML` here has the same name as the one of apple/swift-mmio, and no alias
 
 - `Workspace`
 - `Scheme`
+- `Derived`
 - `Archive`
 - `Release`
 
