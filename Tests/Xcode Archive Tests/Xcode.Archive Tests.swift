@@ -43,9 +43,12 @@
                     derived: "/d"
                 )
             )
+            let workspace: Path::Path = "/w/App.xcworkspace"
+            let derived: Path::Path = "/d"
+            let archive: Path::Path = "/o/App.xcarchive"
             #expect(
                 seen.lines == [
-                    "xcodebuild archive -workspace /w/App.xcworkspace -scheme App -configuration Release -destination generic/platform=iOS -derivedDataPath /d -archivePath /o/App.xcarchive -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution -quiet DEVELOPMENT_TEAM=TEAM000000"
+                    "xcodebuild archive -workspace \(workspace) -scheme App -configuration Release -destination generic/platform=iOS -derivedDataPath \(derived) -archivePath \(archive) -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution -quiet DEVELOPMENT_TEAM=TEAM000000"
                 ]
             )
         }
@@ -54,12 +57,15 @@
         func `an export writes its options beside the export and names them`() throws {
             let seen = Seen()
             try Self.archive(seen).export("/o/App.xcarchive", to: "/o/export", as: .init(method: .developerID))
+            let archive: Path::Path = "/o/App.xcarchive"
+            let folder: Path::Path = "/o/export"
+            let options = folder / ("ExportOptions.plist" as Path::Path)
             #expect(
                 seen.lines == [
-                    "xcodebuild -exportArchive -archivePath /o/App.xcarchive -exportOptionsPlist /o/export/ExportOptions.plist -exportPath /o/export -allowProvisioningUpdates -quiet"
+                    "xcodebuild -exportArchive -archivePath \(archive) -exportOptionsPlist \(options) -exportPath \(folder) -allowProvisioningUpdates -quiet"
                 ]
             )
-            let written = try #require(seen.written["/o/export/ExportOptions.plist"])
+            let written = try #require(seen.written[options.string])
             let plist = try Plist.parse(written.map(\.bitPattern))
             #expect(Swift.String(plist["method"]) == "developer-id")
             #expect(Swift.String(plist["teamID"]) == nil)
