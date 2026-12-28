@@ -1,5 +1,6 @@
 #if Workspace
     import Foundation
+    import IETF_RFC_9923
 
     enum Fixture {
 
@@ -14,9 +15,7 @@
             } catch {
                 return nil
             }
-            let digest = data.reduce(UInt64(0xcbf2_9ce4_8422_2325)) { hash, byte in
-                (hash ^ UInt64(byte)) &* 0x0000_0100_0000_01B3
-            }
+            let digest = IETF.RFC.`9923`.`FNV-1a`<UInt64>.hash(data)
             return (directory.path, data.count, digest)
         }
     }

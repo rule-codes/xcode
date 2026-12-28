@@ -44,6 +44,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/plist", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9923", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/process",
             branch: "main",
@@ -121,6 +122,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Xcode Workspace"),
                 .product(name: "File System", package: "file-system", condition: .when(traits: ["Workspace"])),
+                .product(name: "IETF RFC 9923", package: "ietf-rfc-9923", condition: .when(traits: ["Workspace"])),
             ]
         ),
         .testTarget(
