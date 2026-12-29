@@ -12,7 +12,7 @@
         ])
         func `a path inside derived data belongs to the folder of its project`(_ path: String) throws {
             let data = Xcode.Derived(containing: try File.Path(validating: path))
-            #expect(data?.folder.path.string == "/Users/sample/Library/Developer/Xcode/DerivedData/Sample-abc123")
+            #expect(data?.folder.path.portable == "/Users/sample/Library/Developer/Xcode/DerivedData/Sample-abc123")
         }
 
         @Test(arguments: [
@@ -27,7 +27,7 @@
         private static func named(_ record: String, in base: File.Path) throws -> String {
             let data = Xcode.Derived(folder: File.Directory(base))
             try write(record, into: data.folder)
-            return try data.workspace().string
+            return try data.workspace().portable
         }
 
         @Test
@@ -89,11 +89,11 @@
         @Test
         func `the outermost folder of a project wins, with or without a closing slash`() throws {
             let inner = Xcode.Derived(containing: try File.Path(validating: "/DerivedData/A-1/DerivedData/B-2/x"))
-            #expect(inner?.folder.path.string == "/DerivedData/A-1")
+            #expect(inner?.folder.path.portable == "/DerivedData/A-1")
             let closed = Xcode.Derived(containing: try File.Path(validating: "/DerivedData/A-1/"))
-            #expect(closed?.folder.path.string == "/DerivedData/A-1")
+            #expect(closed?.folder.path.portable == "/DerivedData/A-1")
             let relative = Xcode.Derived(containing: try File.Path(validating: "DerivedData/A-1"))
-            #expect(relative?.folder.path.string == "DerivedData/A-1")
+            #expect(relative?.folder.path.portable == "DerivedData/A-1")
         }
 
         private static func write(_ record: String, into folder: File.Directory) throws {

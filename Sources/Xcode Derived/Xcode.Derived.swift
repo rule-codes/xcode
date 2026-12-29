@@ -17,7 +17,7 @@
     extension Xcode.Derived {
 
         public init?(containing path: File.Path) {
-            let text = path.string
+            let text = path.portable
             var rest = text[...]
             var previous: Substring = ""
             while !rest.isEmpty {
