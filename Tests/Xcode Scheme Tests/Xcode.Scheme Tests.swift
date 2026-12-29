@@ -6,7 +6,7 @@
     @Suite
     struct `Xcode.Scheme Tests` {
         @Test
-        func `scheme serialization contains typed build and test entries`() {
+        func `scheme serialization contains typed build and test entries`() throws {
             let reference = Xcode.Scheme.Reference(
                 blueprint: "Workspace-Package",
                 name: "Workspace-Package",
@@ -16,20 +16,21 @@
                 build: [.init(reference: reference)],
                 test: [.init(reference: reference, parallelizable: true)]
             )
-            #expect(scheme.xml.contains("BuildActionEntry"))
-            #expect(scheme.xml.contains("TestableReference"))
-            #expect(scheme.xml.contains(#"parallelizable="YES""#))
+            let xml = try scheme.xml
+            #expect(xml.contains("BuildActionEntry"))
+            #expect(xml.contains("TestableReference"))
+            #expect(xml.contains(#"parallelizable="YES""#))
         }
 
         @Test
-        func `no launch action is emitted, because xcodebuild segfaults on the stub`() {
+        func `no launch action is emitted, because xcodebuild segfaults on the stub`() throws {
 
             let reference = Xcode.Scheme.Reference(
                 blueprint: "Workspace-Package",
                 name: "Workspace-Package",
                 container: "container:Application"
             )
-            let xml = Xcode.Scheme(
+            let xml = try Xcode.Scheme(
                 build: [.init(reference: reference)],
                 test: [.init(reference: reference)]
             ).xml
@@ -79,7 +80,16 @@
                 try Self.scheme.write("App", to: folder.path)
 
                 let file = folder.appendingPathComponent("xcshareddata/xcschemes/App.xcscheme")
-                #expect(Swift.String(decoding: try Data(contentsOf: file), as: Swift.UTF8.self) == Self.scheme.xml)
+                let xml = try Self.scheme.xml
+                #expect(Swift.String(decoding: try Data(contentsOf: file), as: Swift.UTF8.self) == xml)
+            }
+        }
+
+        @Test
+        func `a name with a character that XML does not hold is refused`() {
+            let reference = Xcode.Scheme.Reference(blueprint: "App", name: "\u{1}", container: "container:App")
+            #expect(throws: Xcode.Scheme.Error.unrepresentableInXML) {
+                try Xcode.Scheme(build: [.init(reference: reference)], test: []).xml
             }
         }
 
@@ -116,9 +126,11 @@
         }
 
         @Test
-        func `the text of a scheme holds each action and each reference`() {
+        func `the text of a scheme holds each action and each reference`() throws {
+            let xml = try Self.scheme.xml
+
             #expect(
-                Self.scheme.xml == """
+                xml == """
                     <?xml version="1.0" encoding="UTF-8"?>
                     <Scheme LastUpgradeVersion="2650" version="1.7">
                       <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">

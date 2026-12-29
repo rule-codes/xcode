@@ -118,8 +118,9 @@
             } catch {
                 throw .create
             }
+            let document = try xml
             do throws(File.System.Write.Atomic.Error) {
-                try File(bundle / Self.contents).write.atomic(xml)
+                try File(bundle / Self.contents).write.atomic(document)
             } catch {
                 throw .write
             }
@@ -129,12 +130,18 @@
     extension Xcode.Workspace {
 
         public var xml: Swift.String {
-            let root = XML.element(
-                "Workspace",
-                attributes: [.init(name: "version", value: Swift::String(version))],
-                children: references.map(Self.xml)
-            )
-            return XML.Document(version: .v1_0, encoding: "UTF-8", root: root).serialize(.indented)
+            get throws(Error) {
+                let root = XML.element(
+                    "Workspace",
+                    attributes: [.init(name: "version", value: Swift::String(version))],
+                    children: references.map(Self.xml)
+                )
+                do throws(XML.Error) {
+                    return try XML.Document(version: .v1_0, encoding: "UTF-8", root: root).serialize(.indented)
+                } catch {
+                    throw .unrepresentableInXML
+                }
+            }
         }
 
         private static func xml(_ reference: Reference) -> XML {

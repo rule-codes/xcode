@@ -13,6 +13,7 @@
             case invalidAttributes(element: Swift.String)
             case invalidAttribute(element: Swift.String, name: Swift.String)
             case unhandledNode(Swift.String)
+            case unrepresentableInXML
         }
     }
 

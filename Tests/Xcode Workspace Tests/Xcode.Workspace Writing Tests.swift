@@ -21,7 +21,7 @@
         }
 
         @Test
-        func `the text of a workspace holds its files and its groups`() {
+        func `the text of a workspace holds its files and its groups`() throws {
             let workspace = Xcode.Workspace(references: [
                 .file(.init(scheme: .group, path: "First")),
                 .group(
@@ -29,8 +29,10 @@
                 ),
             ])
 
+            let xml = try workspace.xml
+
             #expect(
-                workspace.xml == """
+                xml == """
                     <?xml version="1.0" encoding="UTF-8"?>
                     <Workspace version="1.0">
                       <FileRef location="group:First"/>

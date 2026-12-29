@@ -16,7 +16,11 @@
         @Test
         func `Scheme.xml allocates the XML tree and its text`() {
             Self.record("Xcode.Scheme.xml", expected: 84) {
-                Benchmark.consume(Self.scheme.xml)
+                do throws(Xcode.Scheme.Error) {
+                    Benchmark.consume(try Self.scheme.xml)
+                } catch {
+                    preconditionFailure("the counted call took its error path")
+                }
             }
         }
 

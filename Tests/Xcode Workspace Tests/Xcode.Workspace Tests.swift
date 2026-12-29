@@ -6,11 +6,22 @@
     @Suite
     struct `Xcode.Workspace Tests` {
         @Test
-        func `workspace serialization uses XML escaping`() {
+        func `workspace serialization uses XML escaping`() throws {
             let workspace = Xcode.Workspace(references: [
                 .file(.init(scheme: .group, path: "Packages/a&b"))
             ])
-            #expect(workspace.xml.contains("location=\"group:Packages/a&amp;b\""))
+            let xml = try workspace.xml
+            #expect(xml.contains("location=\"group:Packages/a&amp;b\""))
+        }
+
+        @Test
+        func `a name with a character that XML does not hold is refused`() {
+            let workspace = Xcode.Workspace(references: [
+                .group(.init(name: "\u{1}", location: .init(scheme: .group, path: "First"), references: []))
+            ])
+            #expect(throws: Xcode.Workspace.Error.unrepresentableInXML) {
+                try workspace.xml
+            }
         }
 
         @Test
@@ -86,7 +97,8 @@
                 )
             ])
 
-            #expect(try Xcode.Workspace.parse(original.xml) == original)
+            let xml = try original.xml
+            #expect(try Xcode.Workspace.parse(xml) == original)
         }
 
         @Test

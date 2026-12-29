@@ -9,7 +9,13 @@
             .file(.init(scheme: .group, path: "First")),
             .group(.init(name: "Nested", location: .init(scheme: .container, path: ""), references: [])),
         ])
-        static let source: Swift.String = Self.workspace.xml
+        static let source: Swift.String = {
+            do throws(Xcode.Workspace.Error) {
+                return try Self.workspace.xml
+            } catch {
+                preconditionFailure("the workspace of the count could not be written")
+            }
+        }()
         static let directory: File.Directory = {
             do {
                 let directory = try File.Directory(validating: "/tmp/xcode-allocations.xcworkspace")
@@ -34,7 +40,11 @@
         @Test
         func `Workspace.xml allocates the XML tree and its text`() {
             Self.record("Xcode.Workspace.xml", expected: 24) {
-                Benchmark.consume(Self.workspace.xml)
+                do throws(Xcode.Workspace.Error) {
+                    Benchmark.consume(try Self.workspace.xml)
+                } catch {
+                    preconditionFailure("the counted call took its error path")
+                }
             }
         }
 

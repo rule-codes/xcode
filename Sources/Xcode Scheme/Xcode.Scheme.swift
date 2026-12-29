@@ -42,8 +42,9 @@
             } catch {
                 throw .create
             }
+            let document = try xml
             do throws(File.System.Write.Atomic.Error) {
-                try File(directory / file).write.atomic(xml)
+                try File(directory / file).write.atomic(document)
             } catch {
                 throw .write
             }
@@ -53,34 +54,40 @@
     extension Xcode.Scheme {
 
         public var xml: Swift.String {
-            let root = XML.element(
-                "Scheme",
-                attributes: [
-                    .init(name: "LastUpgradeVersion", value: "2650"),
-                    .init(name: "version", value: Swift::String(version)),
-                ],
-                children: [
-                    buildAction,
-                    testAction,
+            get throws(Error) {
+                let root = XML.element(
+                    "Scheme",
+                    attributes: [
+                        .init(name: "LastUpgradeVersion", value: "2650"),
+                        .init(name: "version", value: Swift::String(version)),
+                    ],
+                    children: [
+                        buildAction,
+                        testAction,
 
-                    XML.element(
-                        "ProfileAction",
-                        attributes: [.init(name: "buildConfiguration", value: "Release")]
-                    ),
-                    XML.element(
-                        "AnalyzeAction",
-                        attributes: [.init(name: "buildConfiguration", value: "Debug")]
-                    ),
-                    XML.element(
-                        "ArchiveAction",
-                        attributes: [
-                            .init(name: "buildConfiguration", value: "Release"),
-                            .init(name: "revealArchiveInOrganizer", value: "YES"),
-                        ]
-                    ),
-                ]
-            )
-            return XML.Document(version: .v1_0, encoding: "UTF-8", root: root).serialize(.indented)
+                        XML.element(
+                            "ProfileAction",
+                            attributes: [.init(name: "buildConfiguration", value: "Release")]
+                        ),
+                        XML.element(
+                            "AnalyzeAction",
+                            attributes: [.init(name: "buildConfiguration", value: "Debug")]
+                        ),
+                        XML.element(
+                            "ArchiveAction",
+                            attributes: [
+                                .init(name: "buildConfiguration", value: "Release"),
+                                .init(name: "revealArchiveInOrganizer", value: "YES"),
+                            ]
+                        ),
+                    ]
+                )
+                do throws(XML.Error) {
+                    return try XML.Document(version: .v1_0, encoding: "UTF-8", root: root).serialize(.indented)
+                } catch {
+                    throw .unrepresentableInXML
+                }
+            }
         }
 
         private var buildAction: XML {

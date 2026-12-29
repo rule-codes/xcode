@@ -6,6 +6,7 @@
             case path
             case create
             case write
+            case unrepresentableInXML
         }
     }
 #endif
