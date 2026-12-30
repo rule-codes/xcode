@@ -4,7 +4,7 @@
 
     extension Xcode.Derived {
 
-        public enum Error: Swift.Error, Sendable {
+        public enum Error: Swift.Error {
             case unreadable(File.System.Read.Full.Error)
 
             case malformed(Plist.Error)

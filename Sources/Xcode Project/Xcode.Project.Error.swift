@@ -1,6 +1,6 @@
 #if Project
     extension Xcode.Project {
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
             case unreadable(Swift.String)
         }
     }

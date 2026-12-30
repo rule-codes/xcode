@@ -2,7 +2,7 @@
     public import Xcode
 
     extension Xcode.Workspace {
-        public enum Error: Swift.Error, Sendable, Equatable {
+        public enum Error: Swift.Error, Equatable {
             case path
             case create
             case write
