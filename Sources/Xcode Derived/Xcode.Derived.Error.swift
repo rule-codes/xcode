@@ -12,4 +12,6 @@
             case unnamed
         }
     }
+
+    extension Xcode.Derived.Error: Swift.Equatable {}
 #endif
