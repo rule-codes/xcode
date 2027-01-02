@@ -5,7 +5,7 @@
     @Suite
     struct `Xcode.Project Tests` {
         static func project(_ text: Swift.String) throws(Xcode.Project.Error) -> Xcode.Project {
-            try Xcode.Project(parsing: text.utf8.map(Byte.init(bitPattern:)))
+            try Xcode.Project(parsing: [Byte](utf8: text))
         }
 
         @Test

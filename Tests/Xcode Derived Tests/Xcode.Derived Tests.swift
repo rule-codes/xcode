@@ -98,7 +98,7 @@
 
         private static func write(_ record: String, into folder: File.Directory) throws {
             let manifest = folder[file: File.Path.Component(unchecked: "info.plist")]
-            let bytes = record.utf8.map { Byte(bitPattern: $0) }
+            let bytes = [Byte](utf8: record)
             try File(manifest.path).write.atomic(bytes.span)
         }
     }

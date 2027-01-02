@@ -11,7 +11,7 @@
             File.System.Reading(
                 exists: { _ in true },
                 info: { input throws(Kernel.File.Stats.Error) in try File.System.Reading.system.info(at: input.path, links: input.links) },
-                bytes: { _ throws(File.System.Read.Full.Error) in text.utf8.map(Byte.init(bitPattern:)) },
+                bytes: { _ throws(File.System.Read.Full.Error) in [Byte](utf8: text) },
                 list: { input throws(File.Directory.Contents.Error) in try File.System.Reading.system.list(at: input.directory) }
             )
         }
