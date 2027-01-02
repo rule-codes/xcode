@@ -13,5 +13,5 @@
         }
     }
 
-    extension Xcode.Derived.Error: Swift.Equatable {}
+    extension Xcode.Derived.Error: Swift.Hashable {}
 #endif
