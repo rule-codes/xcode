@@ -17,6 +17,7 @@ let package = Package(
         .library(name: "Xcode Scheme", targets: ["Xcode Scheme"]),
         .library(name: "Xcode Derived", targets: ["Xcode Derived"]),
         .library(name: "Xcode Archive", targets: ["Xcode Archive"]),
+        .library(name: "Xcode Archive Test Support", targets: ["Xcode Archive Test Support"]),
         .library(name: "Xcode Release", targets: ["Xcode Release"]),
         .library(name: "Xcode Project", targets: ["Xcode Project"]),
     ],
@@ -117,6 +118,12 @@ let package = Package(
                 .product(name: "Release App", package: "release", condition: .when(traits: ["Release"])),
             ]
         ),
+        .target(
+            name: "Xcode Archive Test Support",
+            dependencies: [
+                .target(name: "Xcode Archive")
+            ]
+        ),
         .testTarget(
             name: "Xcode Workspace Tests",
             dependencies: [
@@ -141,6 +148,7 @@ let package = Package(
             name: "Xcode Archive Tests",
             dependencies: [
                 .target(name: "Xcode Archive"),
+                .target(name: "Xcode Archive Test Support"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "File System Interface", package: "file-system"),
                 .product(name: "Process", package: "process"),

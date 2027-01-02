@@ -7,6 +7,7 @@
     import Synchronization
     import Testing
     import Xcode_Archive
+    import Xcode_Archive_Test_Support
 
     @Suite
     struct `Xcode.Archive Tests` {
@@ -145,6 +146,20 @@
             #expect(throws: Xcode.Archive.Failure("xcodebuild could not archive App:\n\(said)")) {
                 try failing.build(Self.request)
             }
+        }
+
+        @Test
+        func `what was built is exported, and a refused export is not`() throws {
+            let options = Xcode.Archive.Options(method: .developerID)
+            #expect(try Xcode.Archive.Laws.exports(Self.request, to: "/o/export", with: Self.archive(Seen()), as: options))
+            let refusing = Xcode.Archive.process(
+                Process.Running { input in
+                    let exporting = input.configuration.arguments.first == "-exportArchive"
+                    return Process.Output(status: .exited(code: exporting ? 70 : 0), stdout: [], stderr: [])
+                },
+                writing: Self.unwritten
+            )
+            #expect(try !Xcode.Archive.Laws.exports(Self.request, to: "/o/export", with: refusing, as: options))
         }
 
         @Test
